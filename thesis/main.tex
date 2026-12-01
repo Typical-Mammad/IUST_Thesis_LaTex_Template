@@ -1,0 +1,86 @@
+% ==============================================================================
+% main.tex — Master Thesis Document (Iran University of Science & Technology)
+% Compile with: latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+% ==============================================================================
+\documentclass[a4paper,14pt,oneside]{extbook}
+
+\input{preamble}
+
+% ------------------------------------------------------------------------------
+% Thesis Metadata (Persian & English)
+% ------------------------------------------------------------------------------
+\renewcommand{\ThesisTitleFa}{پیاده‌سازی یادگیری تقویتی روی ربات چهارپا}
+\newcommand{\ThesisFacultyFa}{دانشکده مهندسی مکانیک}
+\newcommand{\ThesisDegreeFa}{پروژه پایانی برای دریافت درجه کارشناسی}
+\newcommand{\ThesisMajorFa}{در رشته مهندسی مکانیک}
+\newcommand{\ThesisAuthorFa}{محمد حسین غلامی}
+\newcommand{\ThesisSupervisorFa}{دکتر شهبازی}
+\newcommand{\ThesisDateFa}{آذر ۱۴۰۶}
+
+\newcommand{\ThesisUniversityEn}{Iran University of Science and Technology}
+\newcommand{\ThesisFacultyEn}{School of Mechanical Engineering}
+\newcommand{\ThesisTitleEn}{Thesis Title}
+\newcommand{\ThesisDegreeEn}{A Thesis Submitted in Partial Fulfillment of the Requirement for the Degree of Bachelor of Science in Mechanical Engineering}
+\newcommand{\ThesisAuthorEn}{Mohammad Hossein Ghoami}
+\newcommand{\ThesisSupervisorEn}{Dr. Shahbazi}
+\newcommand{\ThesisDateEn}{December 2026}
+
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% Frontmatter (Title & Besmellah unnumbered; remaining frontmatter uses Abjad)
+% ------------------------------------------------------------------------------
+\input{frontmatter/titlepage_fa}
+\input{frontmatter/besmellah}
+
+\input{frontmatter/originality}
+\input{frontmatter/license}
+\input{frontmatter/dedication}
+\input{frontmatter/acknowledgment}
+\input{frontmatter/abstract_fa}
+
+\clearpage
+\tableofcontents
+
+\clearpage
+\listoffigures
+
+\clearpage
+\listoftables
+
+\input{frontmatter/symbols}
+
+% ------------------------------------------------------------------------------
+% Mainmatter (Persian decimal numbering starting at 1 with running header)
+% ------------------------------------------------------------------------------
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+
+\include{chapters/ch1_introduction}
+\include{chapters/ch2_literature_review}
+\include{chapters/ch3_methodology}
+\include{chapters/ch4_results}
+\include{chapters/ch5_conclusion}
+
+% ------------------------------------------------------------------------------
+% Backmatter (References, Appendices, English Abstract, English Title Page)
+% ------------------------------------------------------------------------------
+\chapterdividerpage{مراجع}
+\phantomsection
+\addcontentsline{toc}{chapter}{مراجع}
+\markboth{مراجع}{}
+\bibliographystyle{ieeetr-fa}
+{\makeatletter\let\ps@plain\ps@fancy\makeatother\bibliography{references}}
+
+\chapterdividerpage{پیوست‌ها}
+\phantomsection
+\addcontentsline{toc}{chapter}{پیوست‌ها}
+\markboth{پیوست‌ها}{}
+\input{backmatter/appendix_a}
+
+\input{backmatter/abstract_en}
+\input{backmatter/titlepage_en}
+
+\end{document}
